@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoMessage by Vaidik</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --brand-blue:#3b6fe0;
+    --brand-blue-dark:#2c56b8;
+    --brand-blue-darker:#1f3f8f;
+    --panel-bg:#ffffff;
+    --page-bg:#f2f4fa;
+    --row-alt:#f7f9fd;
+    --border:#e2e6f0;
+    --text-main:#1c2333;
+    --text-muted:#6b7280;
+    --success:#22c55e;
+    --danger:#ef4444;
+    --warn:#f59e0b;
+    --telegram:#2aabee;
+    --whatsapp:#25d366;
+    --radius-lg:16px;
+    --radius-md:10px;
+    --radius-sm:6px;
+    --shadow-sm:0 1px 3px rgba(20,30,60,.08);
+    --shadow-md:0 8px 24px rgba(20,30,60,.12);
+    --shadow-lg:0 20px 60px rgba(20,30,60,.22);
+    --font-main:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-main);
+    background:var(--page-bg);
+    color:var(--text-main);
+    min-height:100vh;
+  }
+
+  /* ---------- HEADER ---------- */
+  header.app-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:18px 32px;
+    background:var(--panel-bg);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:50;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:baseline; gap:10px;}
+  .brand h1{
+    font-size:1.8rem;
+    margin:0;
+    font-weight:800;
+    letter-spacing:-0.5px;
+    background:linear-gradient(135deg,var(--brand-blue),var(--brand-blue-darker));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .brand span.by{font-size:.85rem; color:var(--text-muted); font-weight:500;}
+
+  .header-actions{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .btn{
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:600;
+    font-size:.9rem;
+    border-radius:var(--radius-md);
+    padding:10px 18px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    box-shadow:var(--shadow-sm);
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-md);}
+  .btn:active{transform:translateY(0);}
+  .btn-neutral{background:#eef1f8; color:var(--text-main);}
+  .btn-neutral:hover{background:#e2e7f4;}
+  .btn-whatsapp{background:linear-gradient(135deg,#34d67a,#1fae5c); color:#fff;}
+  .btn-telegram{background:linear-gradient(135deg,#3d9bef,#2c72c9); color:#fff;}
+  .btn-primary{background:linear-gradient(135deg,var(--brand-blue),var(--brand-blue-dark)); color:#fff;}
+  .btn-danger{background:linear-gradient(135deg,#f47272,#dc3d3d); color:#fff;}
+  .btn-teal{background:linear-gradient(135deg,#28c8c8,#1a9f9f); color:#fff;}
+  .btn-small{padding:7px 14px; font-size:.8rem;}
+  .btn-icon-only{
+    width:42px; height:42px; padding:0; justify-content:center;
+    background:#eef1f8; color:var(--text-main); border-radius:50%;
+  }
+  .btn-icon-only:hover{background:#e2e7f4; transform:rotate(25deg);}
+
+  /* ---------- SEARCH / TOOLBAR ---------- */
+  .toolbar{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:20px 32px 0;
+    flex-wrap:wrap;
+  }
+  .search-box{
+    flex:1;
+    min-width:220px;
+    position:relative;
+  }
+  .search-box i{
+    position:absolute; left:16px; top:50%; transform:translateY(-50%);
+    color:var(--text-muted);
+  }
+  .search-box input{
+    width:100%;
+    padding:12px 16px 12px 42px;
+    border-radius:var(--radius-md);
+    border:1px solid var(--border);
+    background:#fff;
+    font-size:.95rem;
+    font-family:inherit;
+    box-shadow:var(--shadow-sm);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-box input:focus{
+    outline:none;
+    border-color:var(--brand-blue);
+    box-shadow:0 0 0 3px rgba(59,111,224,.15);
+  }
+
+  /* ---------- TABLE ---------- */
+  .table-wrap{
+    margin:20px 32px 32px;
+    background:var(--panel-bg);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md);
+    overflow:hidden;
+    border:1px solid var(--border);
+  }
+  .table-scroll{
+    max-height:60vh;
+    overflow-y:auto;
+    overflow-x:auto;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+  }
+  thead th{
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:linear-gradient(135deg,var(--brand-blue),var(--brand-blue-dark));
+    color:#fff;
+    text-align:left;
+    padding:16px 18px;
+    font-size:.78rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:14px 18px;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+    font-size:.92rem;
+  }
+  tbody tr:nth-child(even){background:var(--row-alt);}
+  tbody tr:hover{background:#eef3fd;}
+  tbody tr:last-child td{border-bottom:none;}
+
+  .thumb{
+    width:56px; height:56px;
+    border-radius:var(--radius-sm);
+    object-fit:cover;
+    cursor:pointer;
+    border:1px solid var(--border);
+    transition:transform .15s ease;
+  }
+  .thumb:hover{transform:scale(1.08);}
+
+  .desc-cell{max-width:320px; line-height:1.4; color:var(--text-main);}
+
+  .status-icon{font-size:1.1rem;}
+  .status-yes{color:var(--success);}
+  .status-no{color:var(--danger);}
+
+  .times-cell{display:flex; flex-direction:column; gap:6px;}
+  .time-pill{
+    background:#eef1f8;
+    color:var(--text-main);
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:.8rem;
+    font-weight:600;
+    display:inline-block;
+    width:fit-content;
+  }
+
+  .edit-actions{display:flex; gap:8px; flex-wrap:wrap;}
+
+  .empty-row td{
+    text-align:center;
+    padding:48px 18px;
+    color:var(--text-muted);
+    font-size:.95rem;
+  }
+
+  /* ---------- MODAL BASE ---------- */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(15,23,42,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:200;
+    opacity:0;
+    transition:opacity .2s ease;
+    padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .overlay.fade-in{opacity:1;}
+
+  .modal{
+    background:#fff;
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-lg);
+    width:100%;
+    max-width:480px;
+    max-height:88vh;
+    overflow-y:auto;
+    transform:translateY(20px) scale(.97);
+    opacity:0;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .overlay.fade-in .modal{transform:translateY(0) scale(1); opacity:1;}
+  .modal.modal-lg{max-width:640px;}
+
+  .modal-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 24px;
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0; background:#fff; z-index:2;
+  }
+  .modal-header h2{margin:0; font-size:1.25rem; font-weight:700;}
+  .modal-close{
+    background:#f2f4fa; border:none; width:34px; height:34px; border-radius:50%;
+    cursor:pointer; font-size:1rem; color:var(--text-muted);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease;
+  }
+  .modal-close:hover{background:#e2e7f4; color:var(--text-main);}
+  .modal-body{padding:22px 24px;}
+  .modal-footer{
+    padding:16px 24px 22px;
+    display:flex; justify-content:flex-end; gap:10px;
+    border-top:1px solid var(--border);
+  }
+
+  /* form fields */
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block; font-size:.82rem; font-weight:700; margin-bottom:6px; color:var(--text-main);
+  }
+  .field input[type=text],
+  .field input[type=time],
+  .field textarea,
+  .field select{
+    width:100%;
+    padding:10px 12px;
+    border-radius:var(--radius-sm);
+    border:1px solid var(--border);
+    font-family:inherit;
+    font-size:.9rem;
+    background:#fbfcff;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    outline:none; border-color:var(--brand-blue); box-shadow:0 0 0 3px rgba(59,111,224,.15);
+  }
+  .field textarea{resize:vertical; min-height:80px;}
+
+  .multi-select{
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    background:#fbfcff;
+    padding:10px 12px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    min-height:46px;
+    cursor:pointer;
+  }
+  .multi-select-tags{display:flex; flex-wrap:wrap; gap:8px; flex:1;}
+  .time-tag{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--brand-blue); color:#fff;
+    padding:5px 8px; border-radius:999px; font-size:.8rem; font-weight:600;
+  }
+  .time-tag-remove{
+    border:none; background:transparent; color:#fff; cursor:pointer; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.75rem;
+  }
+  .time-tag-placeholder{color:var(--text-muted); font-size:.9rem;}
+  .multi-select-options{
+    margin-top:8px; border:1px solid var(--border); border-radius:var(--radius-sm);
+    background:#fff; box-shadow:var(--shadow-sm); display:none; max-height:180px; overflow:auto;
+  }
+  .multi-select-option{
+    width:100%; border:none; background:#fff; text-align:left; padding:10px 12px; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; font-size:.9rem; color:var(--text-main);
+  }
+  .multi-select-option:hover{background:#f4f7fe;}
+  .multi-select-option.selected{background:#eaf1ff; color:var(--brand-blue-dark); font-weight:600;}
+
+  .toggle-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 0;
+  }
+  .switch{position:relative; width:46px; height:26px; flex-shrink:0;}
+  .switch input{opacity:0; width:0; height:0;}
+  .slider-toggle{
+    position:absolute; cursor:pointer; inset:0;
+    background:#d5dae6; border-radius:26px; transition:.2s;
+  }
+  .slider-toggle:before{
+    content:""; position:absolute; height:20px; width:20px; left:3px; top:3px;
+    background:#fff; border-radius:50%; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.2);
+  }
+  .switch input:checked + .slider-toggle{background:var(--brand-blue);}
+  .switch input:checked + .slider-toggle:before{transform:translateX(20px);}
+
+  /* images section in modal */
+  .images-grid{
+    display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px;
+  }
+  .image-card{
+    position:relative; width:90px; height:90px;
+    border-radius:var(--radius-sm); overflow:hidden;
+    border:1px solid var(--border); box-shadow:var(--shadow-sm);
+  }
+  .image-card img{width:100%; height:100%; object-fit:cover; display:block;}
+  .image-card .del-img{
+    position:absolute; top:4px; right:4px;
+    width:22px; height:22px; border-radius:50%;
+    background:rgba(20,25,40,.65); color:#fff; border:none;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:.7rem;
+  }
+  .image-card .del-img:hover{background:var(--danger);}
+  .add-image-card{
+    width:90px; height:90px; border-radius:var(--radius-sm);
+    border:2px dashed var(--border); background:#fbfcff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--text-muted); font-size:.75rem; gap:4px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .add-image-card:hover{border-color:var(--brand-blue); color:var(--brand-blue);}
+  .add-image-card i{font-size:1.1rem;}
+
+  /* times modal */
+  .times-modal-body table{min-width:100%;}
+  .times-table-wrap{max-height:340px; overflow-y:auto; border-radius:var(--radius-sm); border:1px solid var(--border);}
+  .times-table-wrap table thead th{position:sticky; top:0;}
+
+  /* small update time modal */
+  #updateTimeOverlay .modal{max-width:340px;}
+
+  /* image preview */
+  #imagePreviewOverlay .modal{
+    background:transparent; box-shadow:none; max-width:90vw;
+  }
+  #imagePreviewOverlay img{
+    max-width:90vw; max-height:85vh; border-radius:var(--radius-md);
+    box-shadow:var(--shadow-lg); display:block;
+  }
+  #imagePreviewOverlay .modal-close{
+    position:absolute; top:-14px; right:-14px; background:#fff;
+  }
+
+  /* guard overlay */
+  #settingsOverlay{z-index:1000;}
+  #guardOverlay{z-index:900;}
+  .guard-overlay{z-index:900;}
+  .guard-card{
+    background:#fff; color:var(--text-main); border-radius:var(--radius-lg);
+    padding:24px 28px; min-width:320px; max-width:420px; text-align:center;
+    box-shadow:var(--shadow-lg); margin:20px;
+  }
+  .guard-actions{display:flex; justify-content:center; gap:10px; margin-top:16px; flex-wrap:wrap;}
+  .guard-card i{font-size:1.8rem; color:var(--danger); margin-bottom:10px;}
+  .guard-card h3{margin:8px 0 8px; font-size:1.1rem;}
+  .guard-card p{margin:0; color:var(--text-muted); font-size:.95rem; line-height:1.5;}
+
+  /* loading overlay */
+  #busyOverlay{
+    position:fixed; inset:0;
+    background:rgba(8, 15, 30, 0.72);
+    display:none; align-items:center; justify-content:center;
+    z-index:500;
+    padding:20px;
+  }
+  #busyOverlay.show{display:flex;}
+  .busy-card{
+    background:#fff; color:var(--text-main); border-radius:var(--radius-lg);
+    padding:24px 28px; min-width:280px; text-align:center;
+    box-shadow:var(--shadow-lg);
+  }
+  .busy-card i{font-size:1.8rem; color:var(--brand-blue); margin-bottom:10px;}
+  .busy-card h3{margin:8px 0 6px; font-size:1.1rem;}
+  .busy-card p{margin:0; color:var(--text-muted); font-size:.95rem;}
+
+  /* notification toast */
+  #toastContainer{
+    position:fixed; bottom:24px; right:24px; z-index:400;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .toast{
+    background:#1c2333; color:#fff; padding:12px 18px; border-radius:var(--radius-md);
+    box-shadow:var(--shadow-lg); font-size:.88rem; display:flex; align-items:center; gap:10px;
+    min-width:220px;
+    animation:slideIn .25s ease;
+  }
+  .toast.success{border-left:4px solid var(--success);}
+  .toast.error{border-left:4px solid var(--danger);}
+  .toast.info{border-left:4px solid var(--brand-blue);}
+  @keyframes slideIn{from{transform:translateX(30px); opacity:0;} to{transform:translateX(0); opacity:1;}}
+
+  /* responsive */
+  @media (max-width: 720px){
+    header.app-header{padding:14px 18px;}
+    .toolbar, .table-wrap{margin-left:18px; margin-right:18px;}
+    .header-actions{width:100%; justify-content:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="app-header">
+  <div class="brand">
+    <h1>AutoMessage</h1>
+    <span class="by">by Vaidik</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-neutral" onclick="openTimesModal()"><i class="fa-regular fa-clock"></i> Times</button>
+    <button class="btn btn-whatsapp" onclick="runWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Run WhatsApp</button>
+    <button class="btn btn-telegram" onclick="runTelegram()"><i class="fa-brands fa-telegram"></i> Run Telegram</button>
+    <button id="openSettingsBtn" class="btn btn-icon-only" onclick="openSettingsModal()" title="Settings"><i class="fa-solid fa-gear"></i></button>
+  </div>
+</header>
+
+<!-- ================= TOOLBAR ================= -->
+<div class="toolbar">
+  <div class="search-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="Search descriptions..." oninput="searchMessages()">
+  </div>
+  <button class="btn btn-primary" onclick="openAddMessageModal()"><i class="fa-solid fa-plus"></i> Add Message</button>
+</div>
+
+<!-- ================= MAIN TABLE ================= -->
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Photo</th>
+          <th>Description</th>
+          <th>Telegram</th>
+          <th>WhatsApp</th>
+          <th>Times</th>
+          <th>Edit</th>
+        </tr>
+      </thead>
+      <tbody id="mainTableBody">
+        <!-- rendered by JS -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ================= IMAGE PREVIEW MODAL ================= -->
+<div class="overlay" id="imagePreviewOverlay" onclick="if(event.target===this) closeImagePreview()">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeImagePreview()"><i class="fa-solid fa-xmark"></i></button>
+    <img id="previewImageEl" src="" alt="Preview">
+  </div>
+</div>
+
+<!-- ================= TIMES MODAL ================= -->
+<div class="overlay" id="timesOverlay" onclick="if(event.target===this) closeTimesModal()">
+  <div class="modal" role="dialog" aria-labelledby="timesModalTitle">
+    <div class="modal-header">
+      <h2 id="timesModalTitle">Times</h2>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="btn btn-primary btn-small" onclick="addTime()"><i class="fa-solid fa-plus"></i> Add</button>
+        <button class="modal-close" onclick="closeTimesModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="modal-body times-modal-body">
+      <div class="times-table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="timesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= UPDATE TIME (small modal) ================= -->
+<div class="overlay" id="updateTimeOverlay" onclick="if(event.target===this) closeUpdateTimeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Update Time</h2>
+      <button class="modal-close" onclick="closeUpdateTimeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="updateTimeInput">Time</label>
+        <input type="time" id="updateTimeInput">
+      </div>
+      <input type="hidden" id="updateTimeId">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-neutral" onclick="closeUpdateTimeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveUpdatedTime()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SETTINGS MODAL ================= -->
+<div class="overlay" id="settingsOverlay" onclick="if(event.target===this) closeSettingsModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="modal-close" onclick="closeSettingsModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="setTelegramBotToken">Telegram Bot Token</label>
+        <input type="text" id="setTelegramBotToken" placeholder="Bot token">
+      </div>
+      <div class="field">
+        <label for="setTelegramChannelId">Telegram Channel ID</label>
+        <input type="text" id="setTelegramChannelId" placeholder="Channel id">
+      </div>
+      <div class="field">
+        <label for="setTargetChannels">Target Channels</label>
+        <input type="text" id="setTargetChannels" placeholder="Channel name">
+      </div>
+      <div class="field">
+        <label for="setTargetChats">Target Chats</label>
+        <input type="text" id="setTargetChats" placeholder="Chat name">
+      </div>
+      <div class="field">
+        <label for="setCell">Cell</label>
+        <input type="text" id="setCell" placeholder="16-character cell" maxlength="16">
+        <div style="margin-top:6px; font-size:.8rem; color:var(--text-muted);">Must be exactly 16 characters.</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-neutral" onclick="closeSettingsModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="updateSettings()">Update Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADD / UPDATE MESSAGE MODAL (shared) ================= -->
+<div class="overlay" id="messageOverlay" onclick="if(event.target===this) closeMessageModal()">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 id="messageModalTitle">Add Message</h2>
+      <button class="modal-close" onclick="closeMessageModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Images</label>
+        <div class="images-grid" id="modalImagesGrid"></div>
+      </div>
+
+      <div class="field">
+        <label for="msgDescription">Description</label>
+        <textarea id="msgDescription" placeholder="Write the message description..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="msgTitle">Title</label>
+        <input type="text" id="msgTitle" placeholder="Enter title" value="text">
+      </div>
+
+      <div class="field">
+        <label for="msgPrice">Price</label>
+        <input type="text" id="msgPrice" placeholder="Enter price" value="text">
+      </div>
+
+      <div class="toggle-row">
+        <label style="margin:0;"><i class="fa-brands fa-telegram" style="color:var(--telegram);"></i> Telegram Enabled</label>
+        <label class="switch">
+          <input type="checkbox" id="msgTelegram">
+          <span class="slider-toggle"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <label style="margin:0;"><i class="fa-brands fa-whatsapp" style="color:var(--whatsapp);"></i> WhatsApp Enabled</label>
+        <label class="switch">
+          <input type="checkbox" id="msgWhatsapp">
+          <span class="slider-toggle"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <label style="margin:0;">Out of Stock</label>
+        <label class="switch">
+          <input type="checkbox" id="msgOutOfStock">
+          <span class="slider-toggle"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label>Times</label>
+        <div id="msgTimePicker" class="multi-select">
+          <div class="multi-select-tags" id="msgTimeTags"></div>
+          <i class="fa-solid fa-chevron-down" style="color:var(--text-muted);"></i>
+        </div>
+        <div id="msgTimeOptions" class="multi-select-options"></div>
+      </div>
+
+      <input type="file" id="modalFileInput" multiple accept="image/*" style="display:none" onchange="addImage(this.files)">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-neutral" onclick="closeMessageModal()">Cancel</button>
+      <button class="btn btn-primary" id="messageModalSaveBtn" onclick="saveMessage()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- google sheet guard overlay -->
+<div id="guardOverlay" class="overlay guard-overlay">
+  <div class="guard-card">
+    <i class="fa-solid fa-shield-halved"></i>
+    <h3>Google Sheet check failed</h3>
+    <p id="guardMessage">Please contact Vaidik.</p>
+    <div class="guard-actions">
+      <button class="btn btn-primary" onclick="openSettingsFromGuard()">Update Settings</button>
+      <button class="btn btn-neutral" onclick="retryGoogleSheetCheck()">Refresh Check</button>
+    </div>
+  </div>
+</div>
+
+<!-- busy overlay -->
+<div id="busyOverlay">
+  <div class="busy-card">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <h3>Working...</h3>
+    <p>Please wait while the automation completes.</p>
+  </div>
+</div>
+
+<!-- toast container -->
+<div id="toastContainer"></div>
+
+<script src="automessage.js"></script>
+
+</body>
+</html>
